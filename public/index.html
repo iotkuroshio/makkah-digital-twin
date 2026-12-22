@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- build 2026-12-22a -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makkah Hypermarket · Digital Twin</title>
+<link rel="stylesheet" href="/app.css">
+<script type="importmap">
+{ "imports": {
+  "three": "/vendor/three.module.min.js",
+  "three/addons/": "/vendor/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="pins"></div>
+
+<header class="top">
+  <div class="brand"><img src="/brand/kuroshio_mark.png" alt="" class="klogo"><span>Kuroshio <b>AI</b></span></div>
+  <div class="site">
+    <img src="/brand/makkah_logo.png" alt="" class="mlogo">
+    <div><div class="sname">Makkah Hypermarket</div><div class="sloc">Al Amarat branch · Muscat, Oman</div></div>
+  </div>
+  <div class="right">
+    <span class="live"><i></i>Live · demo data</span>
+    <span id="clock" class="clock"></span>
+    <a href="/api/logout" class="out">Sign out</a>
+  </div>
+</header>
+
+<aside class="side" id="side">
+  <div class="views" role="tablist">
+    <button data-view="ext" class="on">Outside</button>
+    <button data-view="gf">Ground floor</button>
+    <button data-view="ff">First floor</button>
+  </div>
+  <div class="kpis">
+    <div><span>Site power</span><b id="k_kw">–</b></div>
+    <div><span>Energy today</span><b id="k_kwh">–</b></div>
+    <div><span>Cold chain</span><b id="k_cold">–</b></div>
+    <div><span>Alerts</span><b id="k_alert">–</b></div>
+  </div>
+  <div class="eqhead">Monitored equipment <small id="eqcount"></small></div>
+  <div id="eqlist" class="eqlist"></div>
+  <div class="quality">Quality
+    <select id="quality"><option value="high">High</option><option value="bal">Balanced</option></select>
+  </div>
+</aside>
+
+<section class="card" id="card" hidden>
+  <button class="x" id="cardx" aria-label="Close">×</button>
+  <div class="ctype" id="ctype"></div>
+  <h2 id="ctitle"></h2>
+  <div class="cmeta"><span id="cstatus" class="pill"></span><span id="cloc"></span></div>
+  <div class="metrics" id="cmetrics"></div>
+  <div class="spark"><div class="slabel" id="slabel"></div><canvas id="spark" width="600" height="140"></canvas></div>
+  <div class="insight" id="cinsight"></div>
+</section>
+
+<div class="hint" id="hint">Drag to turn · Scroll to zoom · Right-drag to move · Click any glowing dot or equipment for live data</div>
+
+<div class="loader" id="loader">
+  <div class="lbox">
+    <div class="brand big"><img src="/brand/kuroshio_logo.png" alt="Kuroshio AI" class="kfull"></div>
+    <div class="ltitle">Loading Makkah Hypermarket digital twin…</div>
+    <div class="bar"><i id="lbar"></i></div>
+    <div class="lpct" id="lpct">0%</div>
+  </div>
+</div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

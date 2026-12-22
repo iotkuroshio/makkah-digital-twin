@@ -1,0 +1,8 @@
+{
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/", "headers": [{ "key": "Cache-Control", "value": "no-store" }, { "key": "Content-Disposition", "value": "inline" }] },
+    { "source": "/:page(index\\.html|login\\.html)", "headers": [{ "key": "Cache-Control", "value": "no-store" }, { "key": "Content-Disposition", "value": "inline" }] },
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "private, max-age=3600" }] }
+  ]
+}
